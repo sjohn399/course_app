@@ -1,0 +1,45 @@
+{{ define "mainContent" }}
+<div class="flex h-full w-full items-center justify-center">
+	<div class="w-9/10 bg-black/85 flex flex-col items-center justify-center border-2 text-white md:w-1/2">
+		<div class="m-10">
+			<h1 class="pb-10 text-2xl">Register @ Theory Underground</h1>
+			<form class="flex flex-col">	
+				<div class="flex justify-between pb-2">
+					<label for="email">Email:</label>
+					<input class="rounded bg-white pl-1 text-black" autocomplete="username" type="email" id="email" name="email" required/>
+				</div>
+				<div class="flex justify-between pb-2">
+					<label for="email">First Name:</label>
+					<input class="rounded bg-white pl-1 text-black" autocomplete="given-name" type="text" id="first-name" name="first-name" required/>
+				</div>
+				<div class="flex justify-between pb-2">
+					<label for="email">Last Name:</label>
+					<input class="rounded bg-white pl-1 text-black" autocomplete="family-name" type="text" id="last-name" name="last-name" required/>
+				</div>
+				<div class="flex justify-between pb-2">
+					<label for="password">Password:</label>
+					<input class="rounded bg-white pl-1 text-black" autocomplete="current-password" type="password" id="password" name="password" minlength="8" required />
+				</div>
+				<div class="flex justify-between pb-2">
+					<label for="password">Confirm Password:</label>
+					<input class="rounded bg-white pl-1 text-black" autocomplete="confirm-password" type="password" id="password" name="confirm-password" minlength="8" required />
+				</div>
+				<div class="grid md:grid-cols-4 grid-rows-1">
+					<button
+						class="col-span-2 mt-4 rounded border-2 bg-black p-2 text-white hover:bg-white hover:text-black hover:opacity-100"
+						hx-post="/auth/register"
+						hx-target="body"
+						hx-refresh-url="true"
+						type="submit"
+					>REGISTER</button>
+					<div></div>
+					<a href="/auth/login" 
+						class="mt-4 self-end rounded border-2 bg-black col-span-2 text-center p-2 text-white hover:bg-white hover:text-black hover:opacity-100 md:col-span-1">
+						LOGIN	
+					</a>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+{{ end }}

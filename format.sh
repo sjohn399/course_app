@@ -1,0 +1,2 @@
+prettier . --write
+gofmt . -w

@@ -1,0 +1,32 @@
+{{ define "frameCards" }}
+<div class="flex justify-center">
+	<button
+		class="w-8 border-2 text-2xl font-bold"
+		hx-target="#frame-list"
+		hx-swap="innerHTML"
+		hx-get="/professor/lecture-builder/frame-form?lecture_id={{ .Id }}&frame_id=0">
+		+
+	</button>
+</div>
+<div class="m-2 flex flex-col">
+	{{ range .Frames }}
+	{{ if ne .Id 0 }}
+	<section class="mt-2 flex items-center justify-between bg-black p-4 text-white">
+		<span class="ml-1 mr-3 flex w-16 justify-center rounded bg-white pl-2 pr-2 text-black">
+			{{ if eq .Type "QuestionsAndAnswers" }}
+			Q&A
+			{{ else if eq .Type "Media" }}
+			M
+			{{ end }}
+		</span>
+		<span>{{ .Title }}</span>
+		<div class="flex self-end">
+			<div hx-get="/professor/lecture-builder/frame-form?frame_id={{.Id}}&lecture_id={{$.Id}}" hx-target="#frame-list" hx-swap="innerHTML" class="pr-2 text-4xl">&#9998;</div>
+			<div hx-delete="/professor/lecture-builder/remove-frame?frame_id={{.Id}}" hx-target="closest section" hx-swap="delete" class="pt-2 text-xl">&#x2212;</div>
+		</div>
+	</section>
+	{{ end }}
+	{{ end }}
+</div>
+{{ end }}
+{{ template "frameCards" . }}

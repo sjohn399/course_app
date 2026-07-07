@@ -1,0 +1,13 @@
+{{ define "mainContent" }}
+<div class="flex w-full flex-col items-center p-4">
+	<h1 class="text-shadow-lg/40 mb-8 text-4xl font-semibold text-white">Featured Lecturers</h1>
+	{{ range . }}
+	<section class="mb-4 flex w-3/4 max-w-3xl items-center gap-6 rounded border-2 border-black bg-white p-4">
+		<img src="{{ .ImageSrc }}" alt="" class="h-32 w-32 shrink-0 rounded-full border-2 border-black object-cover"/>
+		<p class="whitespace-pre-line">{{ .Text }}</p>
+	</section>
+	{{ else }}
+	<p class="rounded bg-black/70 p-4 text-2xl text-white">No featured lecturers yet.</p>
+	{{ end }}
+</div>
+{{ end }}

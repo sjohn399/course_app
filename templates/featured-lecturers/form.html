@@ -1,0 +1,40 @@
+{{ define "featuredLecturerForm" }}
+<div class="flex flex-col items-center rounded bg-white p-8">
+	{{ if eq .Id 0 }}
+	<h1 class="pb-4 text-4xl">Create</h1>
+	<form hx-post="/administrator/featured-lecturers" hx-target="#featured-lecturer-list">
+	{{ else }}
+	<h1 class="pb-4 text-4xl">
+		<a href="/administrator/featured-lecturers"> &larr; </a>
+		Update
+	</h1>
+	<form hx-put="/administrator/featured-lecturers?id={{ .Id }}" hx-target="#featured-lecturer-list">
+	{{ end }}
+		<div class="mb-4 flex flex-col items-center">
+			<label class="mb-2 font-bold" for="image-src">Image URL</label>
+			<input
+				name="image-src"
+				required
+				type="text"
+				value="{{ .ImageSrc }}"
+				class="w-full rounded border-2 border-black p-2"/>
+		</div>
+		{{ if ne .ImageSrc "" }}
+		<img src="{{ .ImageSrc }}" alt="" class="mb-4 h-32 w-32 rounded-full border-2 border-black object-cover"/>
+		{{ end }}
+		<div class="mb-4 flex flex-col items-center">
+			<label class="mb-2 font-bold" for="lecturer-text">Text</label>
+			<textarea
+				name="lecturer-text"
+				required
+				rows="8"
+				cols="40"
+				class="w-full rounded border-2 border-black p-2">{{ .Text }}</textarea>
+		</div>
+		<div class="flex flex-col items-center">
+			<input class="rounded border-2 border-black bg-black p-2 text-white hover:bg-white hover:text-black" type="submit"/>
+		</div>
+	</form>
+</div>
+{{ end }}
+{{ template "featuredLecturerForm" . }}

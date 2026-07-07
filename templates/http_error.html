@@ -1,0 +1,10 @@
+{{ define "mainContent" }}
+	<div class="max-w-1/2 flex flex-col justify-items-center">
+		<div class="text-shadow-lg/40 text-9xl text-white">
+			{{ .HttpCode }} 
+		</div>
+		<div class="text-shadow-lg/40 text-4xl text-white">	
+			{{ .Message }}
+		</div>
+	</div>
+{{ end }}

@@ -1,0 +1,281 @@
+{{ define "mainContent" }}
+<div class="min-w-9/10 max-w-9/10 flex flex-col p-4">
+	<div id="loading-bar" class="htmx-indicator">
+		 <div class="loading-element right-[10%] top-[60%] md:top-[40%] progress-container">
+				<div class="progress-bar loading"></div>
+		 </div>
+	</div>
+	<form 
+		 id="forum-filter-options"
+		 hx-get="/forum"
+		 hx-vals='{ "page-num": "1", "thread-type": "{{ .ForumFilterOptions.ThreadType }}" }'
+		 hx-target="body"
+		 hx-swap="innerHTML"
+		 hx-trigger="change, input delay:1s"
+		 hx-include="#forum-pagination"
+		 hx-indicator="#loading-bar,#content"
+		 hx-push-url="true"
+		 >
+		 <div class="flex w-full flex-col justify-between md:flex-row">
+				<div class="flex flex-col">
+					 <input 
+							name="query-string" 
+							id="forum-search-input"
+							placeholder="&#128269..." 
+							value = "{{ .ForumFilterOptions.QueryString }}"
+							class="min-w-48 md:min-w-96 mb-2 rounded border-2 bg-white p-1 pl-2" 
+							/>
+					 <div class="flex items-center justify-between">
+							<p class="pr-2 font-bold">Course</p>
+							<select 
+								name="course-id" 
+								class="w-48 rounded border-2 border-2 bg-white p-1 pl-2 md:w-96" 
+								{{ if eq .ForumFilterOptions.ThreadType "general" }}disabled{{ end }}
+							>
+								 <option value="0">None</option>
+								 {{ range .Courses }}
+								 {{ if eq $.ForumFilterOptions.CourseId .Id }} 
+								 <option selected value="{{ .Id }}">{{ .Title }}</option>
+								 {{ else }} 
+								 <option value="{{ .Id }}">{{ .Title }}</option>
+								 {{ end }}
+								 {{ end }}
+							</select>
+					 </div>
+					 <div class="mt-2 flex w-full items-center justify-between pb-2 md:pb-0">
+							<p class="pr-2 font-bold">Question</p>
+							<select
+								 name="question-id" 
+								 class="w-48 rounded border-2 border-2 bg-white p-1 pl-2 md:w-96"
+								 {{ if eq .ForumFilterOptions.ThreadType "general" }}disabled{{ end }}
+								 >
+								 <option value="0">None</option>
+								 {{ range .Questions }}
+								 {{ if eq $.ForumFilterOptions.QuestionId .Id }} 
+								 <option selected value="{{ .Id }}">{{ .Title }}</option>
+								 {{ else }} 
+								 <option value="{{ .Id }}">{{ .Title }}</option>
+								 {{ end }}
+								 {{ end }}
+							</select>
+					 </div>
+				</div>
+				<div class="flex w-full flex-col self-start md:w-auto md:self-end">
+					 <div class="flex items-center justify-between">
+							<p class="pr-2 font-bold">Sort</p>
+							<select
+								 name="sort-by" 
+								 class="w-48 rounded border-2 border-2 bg-white p-1 pl-2"
+								 >
+							<option 
+							{{ if eq $.ForumFilterOptions.SortBy "new" }} selected {{ else }} {{ end }} 
+							default
+							value="new"
+							>
+							New
+							</option>
+							<option 
+							{{ if eq $.ForumFilterOptions.SortBy "old" }} selected {{ else }} {{ end }} 
+							value="old"
+							>
+							Old	
+							</option>
+							<option 
+							{{ if eq $.ForumFilterOptions.SortBy "popular" }} selected {{ else }} {{ end }} 
+							value="popular"
+							>
+							Popular	
+							</option>
+							<option 
+							{{ if eq $.ForumFilterOptions.SortBy "under_the_radar" }} selected {{ else }} {{ end }} 
+							value="under_the_radar"
+							>
+							Under The Radar	
+							</option>
+							</select>
+					 </div>
+					 <div class="mt-2 flex w-full items-center justify-between">
+							<p class="pr-2 font-bold">Per Page</p>
+							<select
+								 name="per-page" 
+								 class="w-48 rounded border-2 border-2 bg-white p-1 pl-2"
+								 >
+							<option 
+							{{ if eq $.ForumFilterOptions.PerPage 5 }} selected {{ else }} {{ end }} 
+							default
+							value="5"
+							>
+							5	
+							</option>
+							<option 
+							{{ if eq $.ForumFilterOptions.PerPage 25 }} selected {{ else }} {{ end }} 
+							value="25"
+							>
+							25	
+							</option>
+							<option 
+							{{ if eq $.ForumFilterOptions.PerPage 50 }} selected {{ else }} {{ end }} 
+							value="50"
+							>
+							50	
+							</option>
+							<option 
+							{{ if eq $.ForumFilterOptions.PerPage 100 }} selected {{ else }} {{ end }} 
+							value="100"
+							>
+							100	
+							</option>
+							</select>
+					 </div>
+					{{ if eq .ForumFilterOptions.ThreadType "general" }}	
+						<a href="/forum/thread-form-page" 
+							class="text-center hover:bg-black hover:text-white rounded border-2 border-black bg-white mt-2 p-1 pl-6 pr-6 text-black"
+						>
+							New Thread
+						</a>
+					{{ end }}
+				</div>
+		 </div>
+		 <div class="w-full text-xl mt-5 font-bold grid grid-cols-2 justify-items-center">
+				{{ if eq .ForumFilterOptions.ThreadType "course" }}
+				<button 
+						id="forum-course-button"
+						name="thread-type" 
+						value="course" 
+						class="text-black bg-white rounded pl-4 pr-4 pt-2 pb-2">
+						COURSE
+				</button>
+				{{ else }} 
+				<button 
+						id="forum-course-button"
+						name="thread-type" 
+						value="course" 
+						class="text-white bg-black rounded pl-4 pr-4 pt-2 pb-2">
+						COURSE
+				</button>
+				{{ end }}
+				{{ if eq .ForumFilterOptions.ThreadType "general" }}
+				<button 
+						name="thread-type" 
+						value="general" 
+						class="text-black bg-white rounded pl-4 pr-4 pt-2 pb-2">
+						GENERAL
+				</button>
+				{{ else }} 
+				<button 
+						name="thread-type" 
+						value="general" 
+						class="text-white bg-black rounded pl-4 pr-4 pt-2 pb-2">
+						GENERAL
+				</button>
+				{{ end }}
+		 </div>
+	</form>
+	<div class="w-full">
+		<div id="content" class="htmx-indicator">
+		 <div class="content-element">
+				{{ if gt (len .Threads) 0 }}
+				{{ range .Threads }}
+				{{ if eq .FrameId 0 }}
+				<a href="/forum/thread?thread_id={{ .Id }}">
+					 <div class="mt-5 border-2 bg-black/70 p-5 text-white hover:bg-white hover:text-black hover:opacity-100">
+							<div class="p-2 font-bold md:col-span-3">{{ .Title }}</div>
+					 </div>
+				</a>
+				{{ else if .CompletedByUser }}
+				<a href="/forum/thread?thread_id={{ .Id }}">
+					 <div class="mt-5 grid grid-rows-2 items-start border-2 bg-black/70 p-5 text-white hover:bg-white hover:text-black hover:opacity-100 md:grid-cols-4 md:grid-rows-1 md:items-center md:justify-between">
+							<div class="p-2 font-bold md:col-span-3">{{ .FirstPostText }}</div>
+							<div class="self-end pl-4">
+								 <div>Q: {{ .QuestionText }}</div>
+								 <div>C: {{ .CourseTitle }}</div>
+								 <div>R: {{ .ReplyCount }}</div>
+							</div>
+					 </div>
+				</a>
+				{{ else }}
+				<a href="/frame?frame_id=0&lecture_id={{ .LectureId}}&&course_id={{ .CourseId }}&dir=1">
+					 <div class="mt-5 grid grid-rows-2 items-start border-2 opacity-50 p-5 text-white bg-black hover:bg-white hover:text-black hover:opacity-100 md:grid-cols-4 md:grid-rows-1 md:items-center md:justify-between">
+							<div class="p-2 font-bold md:col-span-3">&#x2731; Watch the lecture and respond to the question to join the discussion....</div>
+							<div class="self-end pl-4">
+								 <div>Q: {{ .QuestionText }}</div>
+								 <div>C: {{ .CourseTitle }}</div>
+								 <div>R: {{ .ReplyCount }}</div>
+							</div>
+					 </div>
+				</a>
+				{{ end }}
+				{{ end }}
+				<div id="forum-pagination" class="mt-5 grid w-full grid-cols-4 items-center justify-between">
+					 <div class="grid w-full justify-start">
+							{{ if gt .ForumFilterOptions.Page 1 }}
+							<button 
+							class="rounded bg-white p-2 text-black border-2 border-black" 
+							hx-get="/forum"
+							hx-include="#forum-filter-options"
+							hx-vals='{ "thread-type": "{{ .ForumFilterOptions.ThreadType }}" }'
+							hx-target="body"
+							hx-push-url="true"
+							hx-swap="innerHTML"
+							name="page-num"
+							value={{ .ForumFilterOptions.PrevPage }}>
+							<span class="block pl-2 pr-2">&larr;</span>
+							</button>
+							{{ end }}
+					 </div>
+					 <div class="col-span-2 grid w-full justify-center">
+							<select
+								 class="bg-white p-3 text-black" 
+								 hx-get="/forum"
+								 hx-vals='{ "thread-type": "{{ .ForumFilterOptions.ThreadType }}" }'
+								 hx-include="#forum-filter-options"
+								 hx-target="body"
+								 hx-push-url="true"
+								 hx-swap="innerHTML"
+								 name="page-num"
+								 >
+								 {{ range .ForumFilterOptions.PageNums }}
+								 {{ if eq $.ForumFilterOptions.Page . }}
+								 <option selected value="{{ . }}">{{ . }}</option>
+								 {{ else }}
+								 <option value="{{ . }}">{{ . }}</option>
+								 {{ end }}
+								 {{ end }}
+							</select>
+					 </div>
+					 <div class="grid w-full justify-end">
+							{{ if ne .ForumFilterOptions.Page .ForumFilterOptions.LastPage }}
+							<button 
+							class="rounded z-1 border-2 border-black bg-white p-2 text-black" 
+							hx-vals='{ "thread-type": "{{ .ForumFilterOptions.ThreadType }}" }'
+							hx-get="/forum"
+							hx-include="#forum-filter-options"
+							hx-target="body"
+							hx-push-url="true"
+							hx-swap="innerHTML"
+							name="page-num" 
+							value={{ .ForumFilterOptions.NextPage }}>
+							<span class="block pl-2 pr-2">&rarr;</span>
+							</button>
+							{{ end }}
+					 </div>
+					 <div>
+							{{ else }}
+							{{ if and (eq .ForumFilterOptions.ThreadType "course") .NoCompletedQAndAFrames }}
+							<div class="mt-5 grid w-full grid-cols-1 border-2 bg-black bg-black/70 p-5 text-white hover:bg-white hover:text-black hover:opacity-100">
+								 Submit an answer to a question and complete the question in one of our courses to join the discussion!
+							</div>
+							{{ else }}
+							<div class="mt-5 grid w-full grid-cols-1 border-2 bg-black bg-black/70 p-5 text-white hover:bg-white hover:text-black hover:opacity-100">
+								 No available threads!
+							</div>
+							{{ end }}
+							<div id="forum-pagination"></div>
+							{{ end }}
+					 </div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+{{ end }}

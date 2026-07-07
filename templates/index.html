@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Theory Underground</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="google-signin-client_id" content="483161851999-60b5i1md7k8ts987capepf62qh375hho.apps.googleusercontent.com">
+		<meta name="htmx-config" content='{"includeIndicatorStyles": false}'>
+		<script src="https://accounts.google.com/gsi/client" async></script>
+    <script src="/javascript/htmx.js"></script>
+    <script src="/javascript/helper.js"></script>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link rel="icon" href="/images/tu_logo.png" type="image/png">
+		<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap" rel="stylesheet">
+    <link href="/css/output.css?v=1.1" rel="stylesheet" />
+  </head>
+  <body class="h-screen w-screen font-(family-name:--inconsolata-bold)">
+		{{ if .Session.LoggedIn }}
+			{{ template "announcement" .Announcement }}
+			{{ template "navBar" .Session }}
+		{{ end }}
+		{{ template "mainContent" .Content }}
+		<div class="w-[150px] fixed right-[10px] bottom-[10px] md:w-[250px]">
+			<div class="w-full flex justify-end">
+				<a href="/help" class="w-[48px] border-2 border-black text-lg rounded-full text-center bg-white text-black p-1">&quest;</a>
+			</div>
+		</div>
+		<div class="w-[150px] fixed right-[10px] bottom-[10px] md:w-[250px]" id="toast-message-container">
+		</div>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{{ define "mainContent" }}
+<div class="grid w-[90%] grid-cols-2">
+	<div class="justify-items-start" id="featured-lecturer-form-container">
+		{{ template "featuredLecturerForm" .ActiveLecturer }}
+	</div>
+	<div class="justify-items-center" id="featured-lecturer-list">
+		{{ template "featuredLecturerList" .Lecturers }}
+	</div>
+</div>
+{{ end }}

@@ -1,0 +1,23 @@
+{{ define "lectureRow" }}
+<div id="lecture-row-{{ .Id }}" class="flex items-center justify-between rounded border-2 border-black bg-white p-4">
+	<div>
+		<p class="text-xl font-bold">{{ .Title }}</p>
+	</div>
+	{{ if .Purchased }}
+	<a
+		href="/frame?frame_id=0&lecture_id={{ .Id }}&course_id=0&dir=1"
+		class="rounded bg-black px-4 py-2 font-bold text-white"
+	>View</a>
+	{{ else }}
+	<button
+		class="course-border-animation rounded border-2 border-black bg-white p-3 text-xl font-bold"
+		hx-post="/purchase-lecture?lecture-id={{ .Id }}"
+		hx-target="#lecture-row-{{ .Id }}"
+		hx-swap="outerHTML"
+	>
+		BUY <span class="rounded-full bg-yellow-500 p-2">1</span>
+	</button>
+	{{ end }}
+</div>
+{{ end }}
+{{ template "lectureRow" . }}

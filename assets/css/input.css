@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+body {
+	background: repeating-linear-gradient(
+		45deg,
+		#FE4AB5,
+		#4B97E6 50%
+	);
+	display: flex;
+	flex-direction: column;
+	justify-items: center;
+	align-items: center;
+	width: 100vw;
+	height: 100vh;
+}
+
+.gradient-text-color {
+	color: transparent
+}
+
+.fade-out {
+	opacity: 1; 
+	animation-name: fadeOut;
+  animation-duration: 2s;
+  animation-delay: 2s;
+  animation-timing-function: ease-in;
+	animation-fill-mode: forwards
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+		display: none;
+  }
+}
+
+.maximize {
+	animation-name: maximize;
+  animation-duration: .5s;
+  animation-delay: 0s;
+  animation-timing-function: ease-out;
+	animation-fill-mode: forwards;
+}
+
+@keyframes maximize {
+	from {
+		top: 90%;
+		height: 50px;
+	}
+  to {
+		top: 28%;
+		height: 70%;
+  }
+}
+
+.maximize-mobile-menu {
+	animation-name: maximize-mobile-menu;
+  animation-duration: .5s;
+  animation-delay: 0s;
+  animation-timing-function: ease-out;
+	animation-fill-mode: forwards;
+}
+
+@keyframes maximize-mobile-menu {
+	from {
+		height: 60px; 
+	}
+  to {
+		height: 100%;
+  }
+}
+
+.minimize {
+	animation-name: minimize;
+  animation-duration: .5s;
+  animation-delay: 0s;
+  animation-timing-function: ease-out;
+	animation-fill-mode: forwards;
+}
+
+@keyframes minimize {
+	from {
+		top: 28%;
+		height: 70%;
+	}
+  to {
+		top: 90%;
+		height: 50px;
+  }
+}
+
+.course-border-animation {
+	animation-name: course-border-animation;
+  animation-duration: .5s;
+  animation-delay: 0s;
+  animation-timing-function: ease-out;
+	animation-fill-mode: forwards;
+	animation-iteration-count: infinite;
+}
+
+@keyframes course-border-animation {
+	from {
+		background-color: #4B97E6;
+	}
+  to {
+		background-color: #FE4AB5;
+  }
+}
+
+.progress-container {
+  width: 80%;
+  background-color: #4B97E6; /* The "track" of the bar */
+	border: 2px solid black;
+  overflow: hidden; /* Clips the inner bar if it has rounded corners */
+	border-radius: 15px;
+  height: 30px;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: #FE4AB5; /* The "filled" area */
+  color: white;
+  width: 0%; /* Initial width */
+}
+
+.loading {
+	animation-name: loading;
+  animation-duration: 2s;
+  animation-delay: 0s;
+  animation-timing-function: ease-out;
+	animation-fill-mode: forwards;
+	animation-iteration-count: infinite;
+}
+
+@keyframes loading {
+	0% {
+		width: 10%;
+	}
+  50% {
+		width: 90%;
+  }
+  100% {
+		width: 10%;
+  }
+}
+
+.htmx-indicator .content-element {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 200ms ease-in;
+}
+
+.htmx-request .content-element {
+	opacity: 0;
+	visibility: hidden;
+}
+
+.htmx-indicator .loading-element {
+	opacity: 0;
+	position: absolute;
+	visibility: hidden;
+}
+
+.htmx-request .loading-element {
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 200ms ease-in, visibility 200ms ease-in;
+	transition-delay: 1s, 1s
+}

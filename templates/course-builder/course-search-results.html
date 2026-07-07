@@ -1,0 +1,16 @@
+{{ define "courseSearchResults" }}
+<div class="max-h-64 overflow-y-auto rounded border-2 bg-white">
+	{{ range . }}
+	<div
+		hx-get="/professor/course-builder?course_id={{ .Id }}"
+		hx-push-url="true"
+		hx-target="body"
+		class="flex cursor-pointer items-center justify-between border-b p-2 hover:bg-gray-100">
+		<span>{{ .Title }}</span>
+	</div>
+	{{ else }}
+	<div class="p-2 text-gray-500">No courses found.</div>
+	{{ end }}
+</div>
+{{ end }}
+{{ template "courseSearchResults" . }}

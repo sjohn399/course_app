@@ -1,0 +1,12 @@
+assets/videos/*
+db/databases/*
+tailwind/*
+build/*
+creds/*
+tu.db*
+tu.db-shm
+tu.db-wal
+subscriber_sync/.env.development
+.env.development
+.env.production
+

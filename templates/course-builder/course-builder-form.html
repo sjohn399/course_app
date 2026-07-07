@@ -1,0 +1,62 @@
+{{ define "courseBuilderForm" }}
+<form class="border-2 border-r-0 bg-white">
+	<div class="flex flex-col items-center bg-white pt-4 text-2xl font-bold">
+		COURSE
+	</div>
+	<div class="flex flex-col items-center pt-4">
+		<label for="course-title">Title</label>
+		<input required class="rounded border-2 p-1" id="course-title" name="course-title" value="{{ .Course.Title }}"/>
+	</div>
+	<div class="flex flex-col items-center pt-4">
+		<label for="course-owner">Owner</label>
+		<select required class="w-4/5 rounded border-2 p-1" id="course-owner" name="course-owner" value="{{ .Course.OwnerId }}">
+			{{ range .EligibleOwners }}
+			<option value="{{ .Id }}">{{ .Email }}</option>
+			{{ end }}
+		</select>
+	</div>
+	<div class="flex flex-col items-center pt-4">
+		<label for="course-author">Author</label>
+		<input required class="rounded border-2 p-1" id="course-author" name="course-author" value="{{ .Course.Author }}"/>
+	</div>
+	<div class="flex flex-col items-center pt-4">
+		<label for="course-description">Description</label>
+		<textarea required class="rounded border-2 p-1" rows="10" id="course-description" name="course-description">{{ .Course.Description }}</textarea>
+	</div>
+	<div class="flex flex-col items-center pt-4">
+		<label for="course-thumbnailsrc">Thumbnail</label>
+		<input required class="rounded border-2 p-1" id="course-thumbnailsrc" name="course-thumbnailsrc" value="{{ .Course.ThumbnailSrc }}"/>
+	</div>
+	<div class="flex flex-col items-center pt-4">
+		<label for="course-cost">Cost </label>
+		<input required class="rounded border-2 p-1" id="course-cost" name="course-cost" value="{{ .Course.Cost }}"/>
+	</div>
+	<div class="flex flex-col items-center p-4">
+		{{ if eq .Course.Id 0 }}
+		<input hx-post="/professor/course-builder/create-course" hx-target="body" class="rounded bg-black p-2 text-white" type="submit"/>
+		{{ else }}
+		<div class="flex">
+		<input 
+				hx-put="/professor/course-builder/update-course?course_id={{ .Course.Id }}" 
+				hx-swap="none" 
+				class="rounded bg-black p-2 text-white" 
+				type="submit"
+		/>
+		<button
+				hx-put="/professor/course-builder/publish-course?course_id={{ .Course.Id }}" 
+				hx-swap="none" 
+				class="rounded bg-black ml-2 p-2 text-white" 
+			>Publish</button>
+		</div>
+		{{ end }}
+	</div>
+</form>
+{{ if ne .Course.Id 0 }}
+{{ template "lecturesPanel" . }}
+{{ else }}
+<div class="col-span-4 flex items-center justify-center border-2 bg-white p-4 text-center text-gray-500">
+	Save the course first, then package lectures into it.
+</div>
+{{ end }}
+{{ end }}
+{{ template "courseBuilderForm" . }}

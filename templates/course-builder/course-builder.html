@@ -1,0 +1,52 @@
+{{ define "mainContent" }}
+<div id="course-builder-container" class="min-h-4/5 min-w-9/10 max-h-4/5 max-w-9/10">
+	<div class="relative mb-4 w-1/3">
+		<div class="flex gap-2">
+			<input
+				type="search"
+				name="q"
+				placeholder="Search courses..."
+				autocomplete="off"
+				hx-get="/professor/course-builder/search"
+				hx-trigger="input changed delay:300ms, search"
+				hx-target="#course-search-results"
+				hx-swap="innerHTML"
+				class="grow rounded border-2 bg-white p-1"/>
+			<div
+				hx-get="/professor/course-builder?course_id=0"
+				hx-push-url="true"
+				hx-target="body"
+				class="cursor-pointer rounded bg-black px-3 py-1 text-white">New</div>
+		</div>
+		<div id="course-search-results" class="absolute left-0 right-0 z-40 mt-1"></div>
+	</div>
+	<div class="mb-4 flex flex-wrap items-end gap-4">
+		<form hx-post="/professor/course-builder/import-playlist" hx-target="body" hx-disabled-elt="find button" class="flex items-end gap-2">
+			<div class="flex flex-col">
+				<label for="course-playlist-url" class="text-sm">Import YouTube Playlist as Course</label>
+				<input required class="w-96 rounded border-2 p-1" id="course-playlist-url" name="playlist-url" placeholder="YouTube playlist URL or ID"/>
+			</div>
+			<button class="rounded bg-black p-2 text-white" type="submit">Import</button>
+		</form>
+		<button
+			class="rounded border-2 border-black bg-white p-2 font-bold hover:bg-black hover:text-white"
+			hx-post="/professor/course-builder/sync-playlists"
+			hx-disabled-elt="this"
+		>Sync Now</button>
+	</div>
+	{{ if ne .Course.YoutubePlaylistId "" }}
+	<div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded border-2 border-black bg-white p-4">
+		<span>This course is linked to a YouTube playlist.</span>
+		<a
+			class="font-bold underline"
+			href="https://www.youtube.com/playlist?list={{ .Course.YoutubePlaylistId }}"
+			target="_blank"
+			rel="noopener noreferrer"
+		>View playlist</a>
+	</div>
+	{{ end }}
+	<div id="course-builder-form" class="grid h-full w-full grid-cols-5">
+	{{ template "courseBuilderForm" . }}
+	</div>
+</div>
+{{ end }}

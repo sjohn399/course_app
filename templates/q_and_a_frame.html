@@ -1,0 +1,7 @@
+{{ define "mainContent" }}
+<div class="min-w-9/10 flex flex-col items-center p-10">
+	{{ template "frameNavigation" . }}
+	<div id="q-and-a-form-container" class="w-full" hx-trigger="load" hx-put="forum/find-or-create-course-thread?frame-id={{ .Id }}">
+	</div>
+</div>
+{{ end }}

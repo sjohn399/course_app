@@ -1,0 +1,27 @@
+<form 
+	class="w-full h-full"
+	hx-put="/forum/post?id={{ .Id }}"
+	hx-trigger="every 2s"
+	hx-swap="none"
+>
+	<div class="flex items-center">
+		<input 
+			class="w-full bg-black/70 p-1 border-2 border-white text-white"
+			name="title"
+			value="{{ .ThreadTitle }}"
+			placeholder="Enter in your title..."
+		>
+	</div>
+	<textarea
+		placeholder="Enter your response here..."
+		class="h-full mt-2 w-full border-2 border-white bg-black/70 p-2 text-white"
+		name="text"
+	>{{ .Text }}</textarea>
+	<button
+		class="mt-2 w-full rounded border-2 bg-black/70 p-2 text-white hover:bg-black/100 hover:bg-white hover:text-black"
+		hx-put="/forum/publish-post?id={{ .Id }}&thread_id={{ .ThreadId }}&redirect=1"
+		type="submit"
+	>
+		PUBLISH
+	</button>
+</form>

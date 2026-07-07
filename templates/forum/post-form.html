@@ -1,0 +1,36 @@
+{{ define "postForm" }}
+<div id="post-container" class="maximize w-9/10 fixed left-[5%] top-[50%] flex h-[70%] flex-col rounded border-2 border-white bg-black p-2 text-white md:left-[2%] md:h-[48%] md:w-96">
+	<div class="flex">
+		<div class="pb-2 pl-4 pt-2 text-2xl">
+		</div>
+		<div hx-get="/forum/minimize-draft-post?id={{ .Id }}" hx-target="#post-container" hx-swap="outerHTML" class="pb-2 pr-4 pt-2 text-xl">
+			&#x25BC;
+		</div>
+	</div>
+	<form
+		id="post-form"
+		hx-put="/forum/post?id={{ .Id }}"
+		hx-swap="none"
+		hx-trigger="every 2s"
+		class="h-full border-b-2 border-t-2 border-white"
+	>
+		<textarea
+			placeholder="Enter your response here..."
+			id="text"
+			name="text"
+			class="h-full w-full p-2"
+		>{{ .Text }}</textarea>
+	</form>
+	<div class="flex justify-center">
+		<button 
+			class="mb-2 mt-2 rounded bg-white p-2 text-black"
+			hx-put="/forum/publish-post?id={{ .Id }}&thread_id={{ .ThreadId }}&redirect=1"
+			hx-include="#post-form"
+			hx-swap="none"
+		>
+			PUBLISH	
+		</button>
+	</div>
+</div>
+{{ end }}
+{{ template "postForm" . }}

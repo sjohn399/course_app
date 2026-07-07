@@ -1,0 +1,15 @@
+{{ define "mainContent" }}
+<div class="w-9/10 h-6/10">
+	<div
+		class="text-shadow-sm/40 mb-4 ml-4 text-2xl text-white"
+	>
+		<a
+			href="{{ . }}"
+		>
+			&larr; Back to Forum
+		</a>
+	</div>
+	<div id="thread-form-container" class="w-full h-full" hx-trigger="load" hx-put="/forum/find-or-create-general-thread?frame-id=0">
+	</div>
+</div>
+{{ end }}

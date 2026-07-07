@@ -1,0 +1,58 @@
+{{ define "announcementForm" }}
+<div class="flex flex-col items-center rounded bg-white p-8" id="announcements-form-container">
+	{{ if eq .Id 0 }}
+	<h1 class="pb-4 text-4xl">
+		Create	
+	</h1>
+	<form hx-post="/administrator/announcements" hx-target="#announcement-list">
+	{{ else }}
+	<h1 class="pb-4 text-4xl">
+		<a href="/administrator/announcements"> &larr; </a>
+			Update	
+	</h1>
+	<form hx-put="/administrator/announcements?announcement-id={{ .Id }}" hx-target="#announcement-list">
+	{{ end }}
+		<div class="mb-4 flex flex-col items-center justify-between">
+			<label class="mb-2 font-bold" for="title">Title</label>
+			<input 
+				name="title"
+				required
+				type="text"
+				value="{{.Title}}"
+				class="w-full rounded border-2 border-black p-2" 
+			/>
+		</div>
+		<div class="mb-4 flex flex-col items-center justify-between">
+			<label class="mb-2 font-bold" for="announcement-text">Text</label>
+			<textarea
+				name="announcement-text"
+				required
+				rows="8"
+				cols="40"
+				class="w-full rounded border-2 border-black p-2" 
+			>{{.AnnouncementText}}</textarea>
+		</div>
+		<p class="text-center pb-2 italic">Note: All times are in PST</p>
+		<div class="mb-4 flex flex-col items-center justify-between">
+			<label class="mb-2 font-bold" for="starts-at">Start (PST)</label>
+			<input class="w-full rounded border-2 border-black p-2" value="{{ .StartsAt }}" name="starts-at" type="datetime-local"/>
+		</div>
+		<div class="mb-4 flex flex-col items-center justify-between">
+			<label class="mb-2 font-bold" for="ends-at">End (PST)</label>
+			<input class="w-full rounded border-2 border-black p-2" value="{{ .EndsAt }}" name="ends-at" type="datetime-local"/>
+		</div>
+		<div class="mb-4 flex flex-col items-center justify-between">
+			<label class="mb-2 font-bold" for="never-expires">Never Expires?</label>
+			{{ if .NeverExpires }}
+			<input class="w-full rounded border-2 border-black p-2" checked name="never-expires" type="checkbox"/>
+			{{ else }}
+			<input class="w-full rounded border-2 border-black p-2" name="never-expires" type="checkbox"/>
+			{{ end }}
+		</div>
+		<div class="flex flex-col items-center">
+			<input class="rounded border-2 border-black bg-black p-2 text-white hover:bg-white hover:text-black" type="submit"/>
+		</div>
+	</form>
+</div>
+{{ end }}
+{{ template "announcementForm" . }}

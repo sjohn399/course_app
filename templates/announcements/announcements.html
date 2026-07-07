@@ -1,0 +1,11 @@
+{{ define "mainContent" }}
+<div class="w-[90%] grid grid-cols-2">
+	<div class="justify-items-start" id="announcement-form-container">
+		{{ template "announcementForm" .ActiveAnnouncement }}
+	</div>
+	<div class="justify-items-center" id="announcement-list">
+		{{ template "announcementList" .Announcements }}
+	</div>
+</div>
+{{ end }}
+

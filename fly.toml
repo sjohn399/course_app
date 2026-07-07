@@ -1,0 +1,34 @@
+# fly.toml app configuration file generated for theoryunderground on 2026-01-22T13:45:40+05:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'theoryunderground'
+primary_region = 'ord'
+
+[build]
+  [build.args]
+    GO_VERSION = '1.24.0'
+
+[env]
+  PORT = '9090'
+  ENV = 'prod'
+  LOG_FILE_PATH = '/data/app.log'
+  HOST = 'theoryunderground.fly.dev'
+  SYSTEM_EMAIL_ADDRESS = 'email.theoryunderground@gmail.com'
+
+[http_service]
+  internal_port = 9090
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  memory = '512mb'
+  cpus = 1
+  memory_mb = 512
+
+[mounts]
+  source = "theoryunderground_data"
+  destination = "/data"

@@ -1,0 +1,20 @@
+{{ define "announcementList" }}
+	{{ range . }}
+		<section class="w-[90%] mb-4 flex items-center justify-between border-2 border-black bg-white p-4">
+			<div class="flex flex-col">
+				<p class="font-bold">{{ .Title }}</p>
+				<p>{{ .AnnouncementText }}</p>
+			</div>
+			<div class="flex flex-col">
+				<p><span class="font-bold">Starts At:</span> {{ .StartsAt }}</p>
+				<p><span class="font-bold">Ends At:</span>{{ .EndsAt }}</p>
+				<p><span class="font-bold">Never Expires?:</span>{{ .NeverExpires }}</p>
+			</div>
+			<div class="flex items-center">
+				<div hx-get="/administrator/announcements/update-form?announcement-id={{.Id}}" hx-target="#announcement-form-container" class="pr-2 text-4xl">&#x270F;</div>
+				<div hx-delete="/administrator/announcements?announcement-id={{.Id}}" hx-target="closest section" hx-swap="delete" class="pt-2 text-xl">&#x2212;</div>
+			</div>
+		</section>
+	{{ end }}
+{{ end }}
+{{ template "announcementList" . }}

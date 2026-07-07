@@ -1,0 +1,53 @@
+{{ define "mainContent" }}
+<div class="flex flex-col items-center p-4">
+  <section class="text-shadow-lg/40 border-b-4 text-white">
+    <h1 class="pb-4 font-sans text-4xl font-semibold">{{ .Title }}</h1>
+    <h3 class="pb-4 font-sans text-2xl italic subpixel-antialiased">
+      {{ .Author }}
+    </h3>
+  </section>
+  <div class="flex flex-col items-center pt-10">
+		{{ if not .Purchased }}
+		<a
+				href="/courses?purchased=0"
+				class="course-border-animation bg-white font-bold text-xl rounded p-5 border-2 border-black"
+		>
+				Purchase in the Course Store	
+		</a>
+		{{ else }}
+    {{ range .Lectures }}
+		<a href="/frame?frame_id=0&lecture_id={{ .Id }}&course_id={{ $.Id }}&dir=1">
+				{{ if eq .CompletedFrameCount .FrameCount }}
+					<div class="group">
+						<section class="flex p-4 h-64 w-64 items-center justify-center rounded-full bg-black ring-4 ring-white">
+							<p class="hidden text-2xl text-center text-white group-hover:inline">	
+								{{ .Title }} 
+							</p>
+							<p class="bg-linear-to-r from-[#FE4AB5] to-[#4B97E6] bg-clip-text text-[250px] font-extrabold text-transparent group-hover:hidden">	
+								&check;
+							</p>
+						</section>
+					</div>
+				{{ else if gt .CompletedFrameCount 0 }}
+					<section class="p-4 h-64 w-64 ring-6 flex items-center justify-center rounded-full bg-black text-2xl text-white ring-[#FE4AB5]">
+						<p class="text-center">{{ .Title }}</p>
+					</section>
+				{{ else }}
+					<section 
+						class="flex p-4 h-64 w-64 items-center justify-center rounded-full bg-black text-2xl text-white ring-4 ring-white">
+						<p class="text-center">{{ .Title }}</p>
+					</section>	
+				{{ end }}
+			</a>
+			{{ if not .LastLecture }}
+			<div class="h-40 w-40">
+				<svg>
+					<line x1="80" y1="10" x2="80" y2="150" stroke-width="5" stroke="black" />
+				</svg>
+			</div>
+			{{ end }} 
+		{{ end }}
+		{{ end }}
+  </div>
+</div>
+{{ end }}

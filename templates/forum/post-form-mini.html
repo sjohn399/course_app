@@ -1,0 +1,13 @@
+<div id="post-form-mini" class="minimize w-9/10 fixed left-[5%] flex rounded border-2 border-white bg-black text-white md:left-[2%] md:w-96">
+	<div class="pb-2 pl-4 pt-2 text-2xl">
+	</div>
+	<div 
+		class="pb-2 pr-4 pt-2 text-xl"
+		hx-target="#post-form-mini"
+		hx-swap="outerHTML"
+		hx-get="/forum/post?id={{ . }}"
+	>
+		&#x25B2;
+	</div>
+</div>
+<div>

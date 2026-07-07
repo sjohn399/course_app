@@ -1,0 +1,63 @@
+{{ define "lecturesPanel" }}
+<div id="lectures-panel" class="col-span-4 grid grid-cols-2 border-2 bg-white">
+	<div class="flex flex-col border-r-2 p-2">
+		<div class="flex flex-col items-center pt-2 text-2xl font-bold">
+			<p>LECTURES</p>
+		</div>
+		<div id="course-lecture-list">
+			{{ range .Course.Lectures }}
+			<section class="mt-4 flex items-center justify-between bg-black p-4 text-white">
+				<span class="mr-3 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-black">{{ .LectureOrder }}</span>
+				<p class="grow">{{ .Title }}</p>
+				<div class="flex items-center">
+					{{ if not .FirstLecture }}
+					<div
+						hx-put="/professor/course-builder/move-lecture?course_id={{ $.Course.Id }}&lecture_id={{ .Id }}&direction=up"
+						hx-target="#lectures-panel"
+						hx-swap="outerHTML"
+						class="cursor-pointer px-2 text-xl">&#x2191;</div>
+					{{ end }}
+					{{ if not .LastLecture }}
+					<div
+						hx-put="/professor/course-builder/move-lecture?course_id={{ $.Course.Id }}&lecture_id={{ .Id }}&direction=down"
+						hx-target="#lectures-panel"
+						hx-swap="outerHTML"
+						class="cursor-pointer px-2 text-xl">&#x2193;</div>
+					{{ end }}
+					<div
+						hx-delete="/professor/course-builder/remove-lecture?course_id={{ $.Course.Id }}&lecture_id={{ .Id }}"
+						hx-target="#lectures-panel"
+						hx-swap="outerHTML"
+						class="cursor-pointer pl-2 text-xl">&#x2212;</div>
+				</div>
+			</section>
+			{{ else }}
+			<p class="pt-4 text-center text-gray-500">No lectures yet. Add some from the right.</p>
+			{{ end }}
+		</div>
+	</div>
+	<div class="flex flex-col p-2">
+		<div class="flex flex-col items-center pt-2 text-2xl font-bold">
+			<p>AVAILABLE</p>
+		</div>
+		<div id="available-lecture-list">
+			{{ range .AvailableLectures }}
+			<section class="mt-4 flex items-center justify-between border-2 p-4">
+				<div>
+					<p>{{ .Title }}</p>
+					<p class="text-sm text-gray-500">{{ .FrameCount }} frame(s)</p>
+				</div>
+				<button
+					hx-post="/professor/course-builder/add-lecture?course_id={{ $.Course.Id }}&lecture_id={{ .Id }}"
+					hx-target="#lectures-panel"
+					hx-swap="outerHTML"
+					class="rounded bg-black px-3 py-1 text-2xl text-white">+</button>
+			</section>
+			{{ else }}
+			<p class="pt-4 text-center text-gray-500">No lectures available. Create some in the Lecture Builder.</p>
+			{{ end }}
+		</div>
+	</div>
+</div>
+{{ end }}
+{{ template "lecturesPanel" . }}

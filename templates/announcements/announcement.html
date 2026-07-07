@@ -1,0 +1,19 @@
+{{ define "announcement" }}
+{{ if ne .Id 0 }}
+<div id="announcement-container" class="absolute left-[0%] top-[100px] z-40 flex w-full flex-col items-center">
+	<div class="w-[75%] border-2 bg-black p-8 text-white">
+		<div class="flex items-start justify-between">
+			<h1 class="self-end text-xl font-bold">{{ .Title }}</h1>
+			<button hx-get="/next-announcement?announcement-id={{ .Id }}" hx-target="#announcement-container" hx-swap="outerHTML" class="pb-2 text-2xl">
+				&#x2715; 
+			</button>
+		</div>
+		<br>
+		<div class="wrap-break-word">
+			{{ template "announcementText" }}
+		</div>
+	</div>
+</div>
+{{ end }}
+{{ end }}
+{{ template "announcement" . }}

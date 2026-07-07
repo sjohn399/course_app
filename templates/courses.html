@@ -1,0 +1,54 @@
+{{ define "mainContent" }}
+<div class="flex w-full flex-col items-center p-2">
+	<div class="mb-6 flex gap-2">
+		<a
+			href="/courses?purchased={{ if .Purchased }}1{{ else }}0{{ end }}&type=courses"
+			class="rounded border-2 border-black px-4 py-2 font-bold {{ if eq .Type "courses" }}bg-black text-white{{ else }}bg-white text-black{{ end }}"
+		>Courses</a>
+		<a
+			href="/courses?purchased={{ if .Purchased }}1{{ else }}0{{ end }}&type=lectures"
+			class="rounded border-2 border-black px-4 py-2 font-bold {{ if eq .Type "lectures" }}bg-black text-white{{ else }}bg-white text-black{{ end }}"
+		>Lectures</a>
+	</div>
+
+	{{ if eq .Type "lectures" }}
+	<div id="lectures-container" class="flex w-full max-w-3xl flex-col gap-2">
+		{{ if eq (len .Lectures) 0 }}
+			<div class="rounded bg-black/70 p-4 text-center text-white">
+				{{ if .Purchased }}
+					<div class="text-2xl">You have no purchased lectures.</div>
+					<div class="mt-2 text-xl">Grab some from the <a class="underline" href="/courses?purchased=0&type=lectures">store</a>.</div>
+				{{ else }}
+					<div class="text-2xl">No lectures available.</div>
+				{{ end }}
+			</div>
+		{{ else }}
+			{{ range .Lectures }}
+				{{ template "lectureRow" . }}
+			{{ end }}
+		{{ end }}
+	</div>
+	{{ else }}
+	<div id="courses-container" class="flex w-full flex-wrap justify-evenly p-2">
+		{{ if eq (len .Courses) 0 }}
+			<div class="rounded bg-black/70 p-2 text-white">
+				{{ if .Purchased }}
+					<div class="text-2xl">You have no purchased courses.</div>
+					<div class="mt-2 text-xl">Spend some coin at the <a class="underline" href="/courses?purchased=0&type=courses">store</a>...</div>
+				{{ else }}
+					<div class="text-2xl">You have bought all of the courses.</div>
+					<div class="mt-2 text-xl">Thank you and enjoy!</div>
+				{{ end }}
+			</div>
+		{{ else }}
+			{{ range .Courses }}
+				<div id="course-card-container-{{ .Id }}" class="border-1 mb-10 flex h-[600px] w-[380px] flex-col bg-black">
+					{{ template "courseCardContent" . }}
+				</div>
+			{{ end }}
+		{{ end }}
+	</div>
+	{{ end }}
+</div>
+<div id="purchase-confirm-modal-container"></div>
+{{ end }}

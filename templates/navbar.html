@@ -1,0 +1,74 @@
+{{ define "navBar" }}
+	<div 
+		class="sticky top-0 z-50 mb-10 flex h-[60px] pt-2 pb-2 md:pt-0 md:pb-0 w-full items-center justify-between bg-white pl-2 font-semibold tracking-wide"
+		id="navbar"
+	>
+		<button
+			class="flex flex-col justify-between md:hidden h-[20px] w-[40px]"
+			hx-get="/mobile-menu"
+			hx-target="#navbar"
+			hx-swap="outerHTML"
+		>
+				<span class="block h-[4px] w-full bg-black border-radius-[2px]"></span>
+				<span class="block h-[4px] w-full bg-black border-radius-[2px]"></span>
+				<span class="block h-[4px] w-full bg-black border-radius-[2px]"></span>
+		</button>
+		<div class="hidden items-center md:flex">
+		<img height="50" width="50" src="/images/tu_logo.png" />
+			<div class="group relative hidden md:block">
+				<button class="ml-2 rounded border-2 p-2 hover:bg-black hover:text-white">
+					<div>COURSES &darr;</div>
+				</button>
+				<div class="absolute z-50 hidden rounded bg-white py-2 shadow-md group-hover:block">
+					<a href="/courses?purchased=1" class="block px-4 py-2 hover:bg-gray-100">MY COURSES/LECTURES</a>
+					<a href="/courses?purchased=0" class="block px-4 py-2 hover:bg-gray-100">STORE</a>
+				</div>
+			</div>
+			<div class="ml-5 hover:underline">
+				<a href="/featured-lecturers">LECTURERS</a>
+			</div>
+			<div class="ml-5 hover:underline">
+				<a href="/resources">RESOURCES</a>
+			</div>
+		</div>
+		<div class="mr-5 flex items-center">
+			{{ if eq .Role "administrator" }}
+				<div class="group relative hidden md:block">
+					<button class="mr-5 rounded border-2 p-2 hover:bg-black hover:text-white">
+						<div>ADMIN &darr;</div>
+					</button>
+					<div class="absolute z-50 mr-5 hidden rounded bg-white py-2 shadow-md group-hover:block">
+						<a href="/administrator/announcements" class="block px-4 py-2 hover:bg-gray-100">Announcements</a>
+						<a href="/administrator/featured-lecturers" class="block px-4 py-2 hover:bg-gray-100">Featured Lecturers</a>
+					</div>
+				</div>
+			{{ end }}
+			{{ if or (eq .Role "administrator") (eq .Role "professor") }}
+				<div class="group relative hidden md:block">
+					<button class="mr-5 rounded border-2 p-2 hover:bg-black hover:text-white">
+						<div>PROFESSOR &darr;</div>
+					</button>
+					<div class="absolute z-50 mr-5 hidden rounded bg-white py-2 shadow-md group-hover:block">
+						<a href="/professor/lecture-builder?lecture_id=0" class="block px-4 py-2 hover:bg-gray-100">Lecture Builder</a>
+						<a href="/professor/course-builder?course_id=0" class="block px-4 py-2 hover:bg-gray-100">Course Builder</a>
+					</div>
+				</div>
+			{{ end }}
+			<div class="group relative hidden md:block">
+				<button class="mr-5 rounded border-2 p-2 hover:bg-black hover:text-white">
+					<div>ACCOUNT &darr;</div>
+				</button>
+				<div class="absolute right-0 z-50 hidden rounded bg-white py-2 shadow-md group-hover:block">
+					<a href="/profile" class="block px-4 py-2 hover:bg-gray-100">Profile</a>
+					<button hx-post="/auth/logout" hx-target="body" class="block w-full px-4 py-2 text-left hover:bg-gray-100">Logout</button>
+				</div>
+			</div>
+			<div
+				class="ml-4 bg-yellow-500 border-black border-2 rounded-full p-2"
+				hx-get="/account-balance"
+				hx-trigger="accountBalanceUpdated from:body"
+			>{{ .AccountBalance }}</div>
+		</div>
+	</div>
+{{ end }}
+{{ template "navBar" . }} 

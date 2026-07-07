@@ -1,0 +1,33 @@
+{{ define "mainContent" }}
+<div class="flex w-full flex-col items-center p-4">
+	<div class="w-full max-w-2xl rounded border-2 border-black bg-white p-6">
+		<h1 class="mb-4 text-3xl font-bold">Profile</h1>
+		<div class="mb-2"><span class="font-bold">Name:</span> {{ .User.FirstName }} {{ .User.LastName }}</div>
+		<div class="mb-2"><span class="font-bold">Email:</span> {{ .User.Email }}</div>
+		<div class="mb-2"><span class="font-bold">Role:</span> {{ .User.Role }}</div>
+		<div class="mb-2"><span class="font-bold">Subscription:</span> {{ .SubscriptionLevel }}</div>
+	</div>
+
+	<div class="mt-6 w-full max-w-2xl rounded border-2 border-black bg-white p-6">
+		<h2 class="mb-4 text-2xl font-bold">Subscription</h2>
+		<div class="flex flex-wrap gap-4">
+			{{ range .Tiers }}
+			<div class="flex flex-col items-center rounded border-2 border-black p-4">
+				<p class="text-xl font-bold capitalize">{{ .LevelName }}</p>
+				<p class="text-sm text-gray-600">{{ .MonthlyCoinAmt }} coin(s) / month</p>
+				<button
+					class="mt-2 rounded bg-black px-4 py-2 font-bold text-white"
+					hx-post="/subscribe?tier={{ .LevelName }}"
+				>Subscribe</button>
+			</div>
+			{{ else }}
+			<p class="text-gray-500">No subscription tiers are available.</p>
+			{{ end }}
+		</div>
+		<button
+			class="mt-6 rounded border-2 border-black bg-white px-4 py-2 font-bold hover:bg-black hover:text-white"
+			hx-post="/unsubscribe"
+		>Unsubscribe</button>
+	</div>
+</div>
+{{ end }}

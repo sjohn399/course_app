@@ -1,0 +1,42 @@
+{{ define "mainContent" }}
+<div class="w-9/10">
+	<div
+		class="text-shadow-sm/40 mb-4 ml-4 text-2xl text-white"
+	>
+		<a
+			href="{{ .ReturnUrl }}"
+		>
+			&larr; Back to Forum
+		</a>
+	</div>
+	<div class="flex w-full flex-col border-2 bg-black/80 text-white">
+		{{ range .Thread.Posts }}
+		<div class="grid grid-cols-7">
+			<div class="col-span-7 m-2 border-2 p-4">
+				<p class="break-words pb-2 font-bold">{{ .User.Email }}:</p>
+				<hr class="pb-2"/>
+				<p>{{ .Text }}</p>
+			</div>
+		</div>
+		{{ end }}
+		<div id="bottom" class="flex h-24 w-full items-center justify-center">
+			<p>------ END OF THREAD -------</p>
+		</div>
+		<div id="reply-container">
+			{{ if eq .DraftUserPost.Id 0 }}
+			<button
+				hx-post="/forum/post?thread-id={{ .Thread.Id }}"
+				hx-target="#reply-container"
+				hx-swap="innerHTML"
+				class="fixed md:left-[30px] bottom-[20px] rounded border-2 border-black bg-white p-2 pl-6 pr-6 text-black"
+			>
+				Reply
+			</button>
+			{{ else }}
+			{{ template "postForm" .DraftUserPost }}
+			{{ end }}
+		</div>
+		</div>
+	</div>
+</div>
+{{ end }}

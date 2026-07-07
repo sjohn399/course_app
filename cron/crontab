@@ -1,0 +1,2 @@
+*/59 * * * * /app/subscriber_sync_exe
+0 0 1 * * /app/depositer_exe

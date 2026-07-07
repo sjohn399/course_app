@@ -1,0 +1,37 @@
+{{ define "frameNavigation" }}
+<div class="mt-4 flex w-full items-center justify-between text-white">
+	{{ if eq .CourseId  0 }}
+	<a
+		class="text-shadow-sm/40 justify-self-start text-2xl"
+		href="/courses?purchased=1&type=lectures"
+	>
+		<span class="rounded bg-black pl-3 pr-3">&larr;</span>
+	</a>
+	{{ else if ne .FrameOrder 1 }}
+	<a
+		class="text-shadow-sm/40 justify-self-start text-2xl"
+		href="/frame?frame_id={{ .Id }}&lecture_id={{ .LectureId }}&dir=0&frame_order={{ .FrameOrder }}&course_id={{ .CourseId }}"
+	>
+		<span class="rounded bg-black pl-3 pr-3">&larr;</span>
+	</a>
+	{{ else }}
+	<a
+		class="text-shadow-sm/40 justify-self-start text-2xl"
+		href="/course?id={{ .CourseId }}"
+	>
+		<span class="rounded bg-black pl-3 pr-3">&larr;</span>
+	</a>
+	{{ end }}
+	<div class="text-center">
+		<h1 class="text-shadow-lg/40 pb-4 ml-8 mr-8 text-xl font-semibold md:text-4xl">
+			{{ .Title }}
+		</h1>
+	</div>
+	<a
+		class="text-shadow-sm/40 justify-self-end text-2xl"
+		href="/frame?frame_id={{ .Id }}&lecture_id={{ .LectureId }}&dir=1&frame_order={{ .FrameOrder }}&course_id={{ .CourseId }}"
+	>
+		<span class="rounded bg-black pl-3 pr-3">{{ if not .LastFrame }} &rarr; {{ else }} &check;{{ end }}</span>
+	</a>
+</div>
+{{ end }}

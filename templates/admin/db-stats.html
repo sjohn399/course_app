@@ -1,0 +1,49 @@
+{{ define "mainContent" }}
+<div class="grid grid-cols-4 w-full justify-center"
+	hx-get="/administrator/db-stats"
+	hx-target="body"
+	hx-trigger="every 2s"
+>
+	<div class="col-span-1 bg-white">
+		<div class="p-5 text-center border-2 border-black">
+			<p class="text-xl">DB Stats</p>
+		</div>	
+		<div class="flex justify-between">
+			<div class="p-5">Max Open Connections</div>
+			<div class="p-5">{{ .MaxOpenConnections }}</div>
+		</div>
+		<div class="flex justify-between">
+			<div class="p-5">Open Connections</div>
+			<div class="p-5">{{ .OpenConnections }}</div>
+		</div>
+		<div class="flex justify-between">
+			<div class="p-5">In Use</div>
+			<div class="p-5">{{ .InUse }}</div>
+		</div>
+		<div class="flex justify-between">
+			<div class="p-5">Idle</div>
+			<div class="p-5">{{ .Idle }}</div>
+		</div>
+		<div class="flex justify-between">
+			<div class="p-5">Wait Count</div>
+			<div class="p-5">{{ .WaitCount }}</div>
+		</div>
+		<div class="flex justify-between">
+			<div class="p-5">Wait Duration</div>
+			<div class="p-5">{{ .WaitDuration }}</div>
+		</div>
+		<div class="flex justify-between">
+			<div class="p-5">Max Idle Closed</div>
+			<div class="p-5">{{ .MaxIdleClosed }}</div>
+		</div>
+		<div class="flex justify-between">
+			<div class="p-5">Max Idle Time Closed</div>
+			<div class="p-5">{{ .MaxIdleTimeClosed }}</div>
+		</div>
+		<div class="flex justify-between">
+			<div class="p-5">Max Lifetime Closed</div>
+			<div class="p-5">{{ .MaxLifetimeClosed }}</div>
+		</div>
+	</div>
+</div>
+{{ end }} 

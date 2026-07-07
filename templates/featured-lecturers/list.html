@@ -1,0 +1,37 @@
+{{ define "featuredLecturerList" }}
+	{{ range . }}
+	<section class="mb-4 flex w-[90%] items-center justify-between border-2 border-black bg-white p-4">
+		<span class="mr-3 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-black text-white">{{ .Order }}</span>
+		<img src="{{ .ImageSrc }}" alt="" class="mr-3 h-16 w-16 shrink-0 rounded-full border-2 border-black object-cover"/>
+		<p class="grow whitespace-pre-line">{{ .Text }}</p>
+		<div class="flex items-center">
+			{{ if not .First }}
+			<div
+				hx-put="/administrator/featured-lecturers/move?id={{ .Id }}&direction=up"
+				hx-target="#featured-lecturer-list"
+				hx-swap="innerHTML"
+				class="cursor-pointer px-2 text-xl">&#x2191;</div>
+			{{ end }}
+			{{ if not .Last }}
+			<div
+				hx-put="/administrator/featured-lecturers/move?id={{ .Id }}&direction=down"
+				hx-target="#featured-lecturer-list"
+				hx-swap="innerHTML"
+				class="cursor-pointer px-2 text-xl">&#x2193;</div>
+			{{ end }}
+			<div
+				hx-get="/administrator/featured-lecturers/update-form?id={{ .Id }}"
+				hx-target="#featured-lecturer-form-container"
+				class="cursor-pointer px-2 text-4xl">&#x270F;</div>
+			<div
+				hx-delete="/administrator/featured-lecturers?id={{ .Id }}"
+				hx-target="#featured-lecturer-list"
+				hx-swap="innerHTML"
+				class="cursor-pointer px-2 text-xl">&#x2212;</div>
+		</div>
+	</section>
+	{{ else }}
+	<p class="text-gray-500">No featured lecturers yet. Create one on the left.</p>
+	{{ end }}
+{{ end }}
+{{ template "featuredLecturerList" . }}

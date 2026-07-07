@@ -1,0 +1,20 @@
+<form 
+	class="flex w-full flex-col justify-items-center"
+	hx-put="/forum/post?id={{ .Id }}"
+	hx-trigger="every 2s"
+	hx-swap="none"
+>
+	<textarea
+		placeholder="Enter your response here..."
+		class="h-80 w-full border-2 border-white bg-black/70 p-2 text-white"
+		hx-put="/forum/post?id={{ .Id }}"
+		id="text"
+		name="text"
+	>{{ .Text }}</textarea>
+	<button
+		class="mt-2 w-full rounded border-2 bg-black/70 p-2 text-white hover:bg-black/100 hover:bg-white hover:text-black"
+		hx-put="/forum/publish-post?id={{ .Id }}&redirect=0"
+	>
+		PUBLISH
+	</button>
+</form>

@@ -1,0 +1,26 @@
+<div id="navbar" class="maximize-mobile-menu z-50 text-4xl font-semibold fixed flex p-3 flex-col w-screen bg-white">
+	<div 
+		hx-get="/navbar"
+		hx-target="#navbar"
+		hx-swap="outerHTML"
+	>&#10005;</div>
+	<div class="m-4 hover:underline">
+		<a href="/courses?purchased=1">MY COURSES</a>
+	</div>
+	<div class="m-4 hover:underline">
+		<a href="/courses?purchased=0">STORE</a>
+	</div>
+	<div class="m-4 hover:underline">
+		<a href="/featured-lecturers">LECTURERS</a>
+	</div>
+	<div class="m-4 hover:underline">
+		<a href="/resources">RESOURCES</a>
+	</div>
+	<div class="m-4 hover:underline">
+		<a href="/profile">ACCOUNT</a>
+	</div>
+	<div class="m-4 hover:underline">
+		<a href="/help">HELP</a>
+	</div>
+	<button class="text-left m-4 hover:underline" hx-post="/auth/logout" hx-target="body">LOGOUT</button>
+</div>

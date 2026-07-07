@@ -1,0 +1,36 @@
+{{ define "lectureForm" }}
+<form class="flex flex-col">
+	<div class="flex flex-col items-center bg-white pt-4 text-2xl font-bold">
+		LECTURE
+	</div>
+	<div class="flex flex-col items-center pt-4">
+		<label for="lecture-title">Title</label>
+		<input required class="rounded border-2 p-1" id="lecture-title" name="lecture-title" value="{{ .Title }}"/>
+	</div>
+	<div class="flex flex-col items-center pt-4">
+		<label for="lecture-description">Description</label>
+		<textarea required class="rounded border-2 p-1" rows="10" id="lecture-description" name="lecture-description">{{ .Description }}</textarea>
+	</div>
+	<div class="flex flex-col items-center p-4">
+		{{ if eq .Id 0 }}
+		<input hx-post="/professor/lecture-builder/create-lecture" hx-target="body" class="rounded bg-black p-2 text-white" type="submit"/>
+		{{ else }}
+		<div class="flex">
+			<input
+				hx-put="/professor/lecture-builder/update-lecture?lecture_id={{ .Id }}"
+				hx-swap="none"
+				class="rounded bg-black p-2 text-white"
+				type="submit"
+			/>
+			<button
+				hx-delete="/professor/lecture-builder/remove-lecture?lecture_id={{ .Id }}"
+				hx-confirm="Delete this lecture? It will be removed from any courses that use it."
+				class="ml-2 rounded bg-black p-2 text-white"
+				type="button"
+			>Delete</button>
+		</div>
+		{{ end }}
+	</div>
+</form>
+{{ end }}
+{{ template "lectureForm" . }}

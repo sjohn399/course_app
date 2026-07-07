@@ -1,0 +1,34 @@
+{{ define "mainContent" }}
+<div id="lecture-builder-container" class="min-h-4/5 min-w-9/10 max-h-4/5 max-w-9/10">
+	<div class="relative mb-4 w-1/3">
+		<div class="flex gap-2">
+			<input
+				type="search"
+				name="q"
+				placeholder="Search lectures..."
+				autocomplete="off"
+				hx-get="/professor/lecture-builder/search"
+				hx-trigger="input changed delay:300ms, search"
+				hx-target="#lecture-search-results"
+				hx-swap="innerHTML"
+				class="grow rounded border-2 bg-white p-1"/>
+			<div
+				hx-get="/professor/lecture-builder?lecture_id=0"
+				hx-push-url="true"
+				hx-target="body"
+				class="cursor-pointer rounded bg-black px-3 py-1 text-white">New</div>
+		</div>
+		<div id="lecture-search-results" class="absolute left-0 right-0 z-40 mt-1"></div>
+	</div>
+	<form hx-post="/professor/lecture-builder/import-playlist" hx-target="body" hx-disabled-elt="find button" class="mb-4 flex items-end gap-2">
+		<div class="flex flex-col">
+			<label for="playlist-url" class="text-sm">Import YouTube Playlist</label>
+			<input required class="w-96 rounded border-2 p-1" id="playlist-url" name="playlist-url" placeholder="YouTube playlist URL or ID"/>
+		</div>
+		<button class="rounded bg-black p-2 text-white" type="submit">Import</button>
+	</form>
+	<div id="lecture-builder-form" class="grid h-full w-full grid-cols-4">
+	{{ template "lectureBuilderForm" . }}
+	</div>
+</div>
+{{ end }}

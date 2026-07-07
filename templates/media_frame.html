@@ -1,0 +1,8 @@
+{{ define "mainContent" }}
+<div class="grid-row-2 md:w-8/10 grid w-full p-4">
+	{{ template "frameNavigation" . }} 
+	<div class="relative w-full pt-[56.25%]">
+		<iframe class="absolute bottom-0 left-0 right-0 top-0 h-full w-full" src={{ .MediaFrame.VideoSrc }}  title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+	</div>
+</div>
+{{ end }}

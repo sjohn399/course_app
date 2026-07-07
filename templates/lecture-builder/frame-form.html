@@ -1,0 +1,43 @@
+<div id="frame-form" class="mt-4 flex flex-col bg-black p-4 text-white">
+	<button hx-get="/professor/lecture-builder/frames?lecture_id={{.Frame.LectureId}}" hx-target="#frame-list" hx-swap="innerHTML" class="mb-4 self-start text-2xl">
+		&#x2715;
+	</button>
+	<form>
+		<div class="flex flex-col items-start">
+			<div class="flex w-full flex-col">
+				<label for="frame-title">Title</label>
+				<input class="w-full rounded border-2" id="frame-title" name="frame-title" value="{{.Frame.Title}}"/>
+			</div>
+			<div class="mt-4 flex flex-col">
+				<label for="frame-type">Frame Type</label>
+				<select
+					hx-get="/professor/lecture-builder/frame-type-form?frame_id=0"
+					hx-target="#frame-type-options"
+					hx-trigger="change"
+					required
+					class="rounded border-2"
+					id="frame-type"
+					name="frame-type"
+					value="{{ .Frame.Type }}">
+					{{ if eq .Frame.Id 0 }}
+					<option disabled selected value="">Select a frame type</option>
+					{{ range .FrameTypes }}
+					<option value="{{ . }}">{{ . }}</option>
+					{{ end }}
+					{{ else }}
+					<option hx-get="/professor/lecture-builder/frame-type-form?frame_id={{.Frame.Id}}" hx-trigger="load" hx-target="#frame-type-options" value="{{ .Frame.Type }}">{{ .Frame.Type }}</option>
+					{{ end }}
+				</select>
+			</div>
+			<div id="frame-type-options" class="flex w-full flex-col">
+			</div>
+			<div class="mt-4 flex flex-col items-center">
+				{{ if eq .Frame.Id 0 }}
+				<div hx-post="/professor/lecture-builder/create-frame?frame_id=0&lecture_id={{.Frame.LectureId}}" class="rounded bg-white p-2 text-black">Submit</div>
+				{{ else }}
+				<div hx-put="/professor/lecture-builder/update-frame?frame_id={{.Frame.Id}}" class="rounded bg-white p-2 text-black">Submit</div>
+				{{ end }}
+			</div>
+		</div>
+	</form>
+</div>
